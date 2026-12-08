@@ -1,5 +1,8 @@
+import PortfolioMotionScript from "next/script";
+import "./portfolio-motion.css";
 import type { Metadata } from "next";
 import "./globals.css";
+import { CookieBanner } from "@/components/CookieBanner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://master-seller.fr"),
@@ -180,11 +183,33 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_SCHEMA) }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              var _c = (typeof localStorage !== 'undefined') ? localStorage.getItem('master_seller_cookies') : null;
+              gtag('consent', 'default', {
+                analytics_storage: _c==='rejected'?'denied':'granted',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                wait_for_update: 500
+              });
+              gtag('js', new Date());
+              gtag('config', 'G-CQ9QTNBS0C');
+              (function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ9QTNBS0C';document.head.appendChild(s);})();
+            `,
+          }}
+        />
       </head>
       <body>
         <Header />
         <main>{children}</main>
         <Footer />
+        <CookieBanner />
+        <PortfolioMotionScript id="portfolio-motion" src="/portfolio-motion.js" strategy="afterInteractive" data-portfolio-site="master-seller.fr" data-portfolio-kind="formulaire" />
       </body>
     </html>
   );

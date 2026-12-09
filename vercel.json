@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/blog/services-ia-rentables-revendre",
+      "destination": "/blog/vendre-services-ia-pme",
+      "statusCode": 301
+    }
+  ]
+}
